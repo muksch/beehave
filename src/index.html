@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beehave Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <div class="bg-accent orb orb-a"></div>
+  <div class="bg-accent orb orb-b"></div>
+  <div class="bg-accent orb orb-c"></div>
+
+  <header class="header">
+    <div class="title">
+      <div class="pill-glow">Garden Hive Ops</div>
+      <h1>Beehave Simulator</h1>
+      <p class="subtitle">Rozšiřuj úly, sbírej med a řiď buffy</p>
+    </div>
+    <div class="legend">
+      <span class="pill pill-place">Klikni prázdné políčko: nový úl</span>
+      <span class="pill pill-upgrade">Klik na úl: sběr · Shift+klik: vylepšení</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <div class="stat">
+        <span>Nektar</span>
+        <strong id="nectarCount">0</strong>
+      </div>
+      <div class="stat">
+        <span>Med ve skladu</span>
+        <strong id="storedHoney">0</strong>
+      </div>
+      <div class="stat">
+        <span>Hráčské úly</span>
+        <strong id="hiveCount">0</strong>
+      </div>
+      <div class="stat">
+        <span>Rychlost výroby</span>
+        <strong id="incomeRate">0 / s</strong>
+      </div>
+      <div class="divider"></div>
+      <div class="notes">
+        <p>Úl stojí <strong id="hiveCost">10</strong> nektaru.</p>
+        <p>Shift + klik na úl = vylepšení. Klik bez Shiftu = ruční sběr.</p>
+        <p>Hra je pausable přes klávesu <kbd>Space</kbd>.</p>
+      </div>
+      <div class="divider"></div>
+      <div class="abilities">
+        <button class="ability" data-id="harvest" data-label="Ruční sběr (vše)" id="ability-harvest">
+          Ruční sběr (vše) <small>Cena 0 | CD 0s</small>
+        </button>
+        <button class="ability" data-id="boost" data-label="Produkce +50%" id="ability-boost">
+          Produkce +50% (20s) <small>Cena 15 | CD 25s</small>
+        </button>
+        <button class="ability" data-id="discount" data-label="Stavba -40%" id="ability-discount">
+          Stavba -40% (20s) <small>Cena 15 | CD 30s</small>
+        </button>
+        <button class="ability" data-id="auto" data-label="Auto sběr" id="ability-auto">
+          Auto sběr (10s) <small>Cena 12 | CD 25s</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="canvas-wrap">
+      <div class="canvas-frame">
+        <div class="frame-top">
+          <div class="badge">Hive Field</div>
+          <div class="status" id="buffStatus">Připraveno</div>
+        </div>
+        <div class="frame-glow"></div>
+      </div>
+      <canvas id="gameCanvas" width="960" height="540" aria-label="Zahrada s úly"></canvas>
+      <div class="hint">Klikni do mřížky a začni stavět.</div>
+    </section>
+  </main>
+
+  <script type="module" src="./scripts/main.js"></script>
+</body>
+
+</html>
